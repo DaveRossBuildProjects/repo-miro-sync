@@ -12,7 +12,7 @@ Run in one of three modes: repo-to-miro, miro-to-repo, or both (default). If the
 - Never delete files, branches, board items or data without asking the owner each time. Mark removed items as Removed or flag them in the report instead.
 - Never print or copy secrets or real personal data. Use sample data only.
 - If both sides changed an artifact since the last sync, do not overwrite either side. Flag a conflict in the report.
-- State assumptions and proceed rather than asking for ordinary tool permission.
+- State assumptions and proceed rather than stopping to ask clarifying questions about routine choices.
 - Match the board's existing style. No emojis, no em dashes.
 
 ## Steps

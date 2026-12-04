@@ -13,7 +13,7 @@ MIRO BOARD: the board address the user gave you
 HOW TO WORK WITH ME
 - Use plain language. The first time you use a technical term, explain it in a few words. Never assume I know what a framework, endpoint, API, token or cache is.
 - Do not stall with questions. If something is unclear, make a sensible assumption, say what you assumed, and carry on. Ask me only if the answer genuinely changes the result, for example the repo or board is not reachable.
-- You have my permission to use any connected tool (GitHub, Miro, files, shell) without asking me each time. The only exception is deleting anything (files, branches, board items, data): ask me first, every time.
+- Use the connected tools (GitHub, Miro, files, shell) as you need them. My own permission settings decide which actions need my approval. Always ask me before deleting anything (files, branches, board items, data), every time.
 - Never change the repo. Read only. Do not push, commit or edit it.
 - Keep me informed with a short task list and short progress notes, not a running commentary.
 

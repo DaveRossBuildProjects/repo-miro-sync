@@ -100,7 +100,7 @@ def test_template_artifacts_are_unique_and_stay_inside_docs(template):
 
 def test_template_holds_placeholders_not_real_board_data(template):
     assert "[BOARD_ID]" in template["board"]
-    assert "[REPO]" in template["repo"]
+    assert template["repo"] == "[OWNER]/[REPO]"
     assert template["lastSyncedCommit"] == "[SHORT_SHA]"
     assert template["lastSyncedAt"] == "[ISO_TIMESTAMP]"
     for artifact in template["artifacts"]:
@@ -112,6 +112,16 @@ def test_owner_values_match_the_rules_in_the_sync_skill(template):
     documented = set(re.findall(r"^   - ([\w-]+):", body, re.M))
     assert documented == {"repo", "repo-pr", "miro"}
     assert {a["owner"] for a in template["artifacts"]} == documented
+
+
+def test_merged_sync_pull_request_does_not_count_as_a_change():
+    # lastSyncedCommit is always older than the merge of the sync pull request
+    # that records it, so comparing commits alone never reports "No changes".
+    _, body = load_skill("repo-miro-sync")
+    step_two = re.search(r"^2\. .*", body, re.M)[0]
+    assert "Leave out miro-sync.json" in step_two
+    assert "still matches its manifest hash" in step_two
+    assert "report No changes and stop" in step_two
 
 
 def test_documentation_skill_lists_the_same_number_of_artifacts():
@@ -131,7 +141,7 @@ def test_proposal_shows_the_same_manifest_as_the_template(template):
     assert shown == template
 
 
-def test_proposed_workflow_is_valid_and_cannot_trigger_itself():
+def test_proposed_workflow_is_valid_and_ignores_manifest_only_changes():
     block = re.search(r"^name: Miro sync\n.*?(?=^Notes:)", read(PROPOSAL), re.S | re.M)
     workflow = yaml.safe_load(block[0])
     push = workflow[True]["push"]  # YAML 1.1 reads the key `on` as True

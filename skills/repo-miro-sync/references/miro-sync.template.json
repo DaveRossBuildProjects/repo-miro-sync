@@ -1,6 +1,6 @@
 {
   "board": "https://miro.com/app/board/[BOARD_ID]/",
-  "repo": "DaveRossBuildProjects/[REPO]",
+  "repo": "[OWNER]/[REPO]",
   "branch": "main",
   "lastSyncedCommit": "[SHORT_SHA]",
   "lastSyncedAt": "[ISO_TIMESTAMP]",

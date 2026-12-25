@@ -4,7 +4,7 @@
 
 {
   "board": "https://miro.com/app/board/[BOARD_ID]/",
-  "repo": "DaveRossBuildProjects/[REPO]",
+  "repo": "[OWNER]/[REPO]",
   "branch": "main",
   "lastSyncedCommit": "[SHORT_SHA]",
   "lastSyncedAt": "[ISO_TIMESTAMP]",
@@ -54,4 +54,4 @@ jobs:
           prompt: "Run the repo-miro-sync skill in repo-to-Miro mode for commit ${{ github.sha }}. Open a pull request for any file changes. Do not delete anything."
         # Miro access: the runner needs a Miro token stored as a repository secret (MIRO_ACCESS_TOKEN).
 
-Notes: the paths filter and the early exit stop the job from spending anything when the change cannot affect the board. The concurrency block prevents overlapping runs. The sync commit touches only miro-sync.json, which is excluded, so it cannot loop. Use of the action's exact inputs and Miro access from a GitHub runner must be verified before adopting.
+Notes: the paths filter and the early exit stop the job from spending anything when the change cannot affect the board. The concurrency block prevents overlapping runs. Merging a sync pull request that touches only miro-sync.json does not start a run. If it also changes files in docs, one more run starts, finds that they match the manifest hashes, and stops, so it does not loop. Use of the action's exact inputs and Miro access from a GitHub runner must be verified before adopting.

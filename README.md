@@ -1,5 +1,7 @@
 # repo-miro-sync
 
+[![Tests](https://github.com/DaveRossBuildProjects/repo-miro-sync/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/DaveRossBuildProjects/repo-miro-sync/actions/workflows/tests.yml)
+
 A Claude plugin that documents a GitHub repository on a Miro board and keeps the two in sync. It is written for non-technical owners of a codebase, such as product managers, delivery managers, analysts and founders.
 
 ## What it does
@@ -50,6 +52,15 @@ Documentation of a real repo can describe security weaknesses. Review the board 
 ## Docs
 
 docs/sync-proposal.md describes the manifest and an optional GitHub Action.
+
+## Tests
+
+The plugin is instructions and a template rather than program code, so the tests check that its parts agree: plugin and skill metadata, the manifest template against the skill and the docs, and the safety rules listed above. They do not run a sync against a live board. GitHub Actions runs them on every pull request, along with Claude Code's own plugin validator.
+
+To run them yourself:
+
+    python -m pip install -r tests/requirements.txt
+    python -m pytest tests
 
 ## License
 
